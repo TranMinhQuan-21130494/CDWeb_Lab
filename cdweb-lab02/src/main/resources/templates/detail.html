@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết thành viên</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            min-width: 400px;
+        }
+        .row {
+            display: flex;
+            margin: 5px 0;
+        }
+        .label {
+            width: 180px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Nếu không tồn tại -->
+    <div th:if="${member == null}">
+        <h2>Thành viên không tồn tại</h2>
+    </div>
+
+    <!-- Nếu tồn tại -->
+    <div th:if="${member != null}">
+        <h1>Chi tiết thành viên</h1>
+
+        <div class="row">
+            <div class="label">Họ tên:</div>
+            <div th:text="${member.fullName}"></div>
+        </div>
+
+        <div class="row">
+            <div class="label">Giới tính:</div>
+            <div th:text="${member.gender}"></div>
+        </div>
+
+        <div class="row">
+            <div class="label">Trình độ văn hóa:</div>
+            <div th:text="${member.education}"></div>
+        </div>
+
+        <div class="row">
+            <div class="label">Địa chỉ:</div>
+            <div th:text="${member.address}"></div>
+        </div>
+
+        <div class="row">
+            <div class="label">Điện thoại:</div>
+            <div th:text="${member.phone}"></div>
+        </div>
+
+        <div class="row">
+            <div class="label">Địa chỉ Email:</div>
+            <a th:href="'mailto:' + ${member.email}" th:text="${member.email}"></a>
+        </div>
+
+        <br>
+        <button th:onclick="|window.location.href='@{/list}'|">
+            Danh sách thành viên
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>

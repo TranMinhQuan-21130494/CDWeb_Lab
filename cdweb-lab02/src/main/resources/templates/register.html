@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký thành viên</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script th:src="@{/js/register.js}"></script>
+    <script th:src="@{/js/address.js}"></script>
+    <style>
+        #main-table {
+            width: 50%;
+            margin: 20px auto;
+            font-family: "Times New Roman", sans-serif;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .required {
+            border: 1px solid #ccc;
+        }
+
+        .required.ok {
+            border: 1px solid green;
+        }
+
+        .required.error {
+            border: 1px solid red;
+        }
+
+        .title {
+            width: 20%;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .row.checkbox input {
+            width: fit-content;
+        }
+
+        input, select {
+            width: 60%;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        .notify {
+            width: 20%;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .notify.ok {
+            color: green;
+        }
+
+        .notify.error {
+            color: red;
+        }
+
+        .row p {
+            margin: 0 5px;
+        }
+
+        input[type="submit"] {
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: darkgray;
+        }
+    </style>
+</head>
+<body>
+<div id="main-table">
+    <form action="/register" id="registration-form" method="post">
+        <h1>Đăng ký thành viên</h1>
+        <div class="row">
+            <p class="title">* Địa chỉ Email</p>
+            <input class="required" id="email" name="email" type="email">
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">* Mật khẩu</p>
+            <input class="required" id="password" name="password" type="password">
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">* Nhập lại mật khẩu</p>
+            <input class="required" id="confirm-password" type="password">
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">* Họ tên</p>
+            <input class="required" id="fullName" name="fullName" type="text">
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">* Ngày sinh</p>
+            <input class="required" id="birthday" name="birthday" placeholder="dd/mm/yyyy" type="text">
+            <p class="notify"></p>
+        </div>
+        <div class="row checkbox">
+            <p class="title">Giới tính</p>
+            <input id="gender" name="gender" type="checkbox" value="female">
+            <label for="gender">Nữ</label>
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">Trình độ văn hóa</p>
+            <select id="education" name="education">
+                <option value="NO">Chọn...</option>
+                <option value="THPT">Tốt nghiệp phổ thông</option>
+                <option value="CD">Cao đẳng</option>
+                <option value="DH">Đại học</option>
+                <option value="THS">Thạc sĩ</option>
+                <option value="TS">Tiến sĩ</option>
+            </select>
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">Địa chỉ</p>
+            <input id="address" name="address" type="text">
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">Thành phố</p>
+            <select id="city" name="cityId">
+                <option value="0">Chọn...</option>
+            </select>
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">Quận</p>
+            <select id="district" name="districtId">
+                <option value="0">Chọn...</option>
+            </select>
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">Phường</p>
+            <select id="ward" name="wardId">
+                <option value="0">Chọn...</option>
+            </select>
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title">Điện thoại</p>
+            <input id="phone" name="phone" type="text">
+            <p class="notify"></p>
+        </div>
+        <div class="row">
+            <p class="title"></p>
+            <input id="submit-btn" type="submit" value="Đăng ký">
+            <p class="notify"></p>
+        </div>
+    </form>
+</div>
+</body>
+</html>

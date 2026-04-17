@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Đăng ký thành công</title>
+</head>
+<style>
+    span {
+        font-weight: bold;
+    }
+
+    span#fullName {
+        font-style: italic;
+    }
+
+    .container {
+        width: fit-content;
+        margin: auto;
+    }
+</style>
+<body>
+<div class="container">
+    <h1>Chào mừng bạn <span id="fullName" th:text="${fullName}"></span></h1>
+    <p>
+        Bạn có thể đăng nhập với tên:
+        <span th:text="${email}"></span>
+        và mật khẩu:
+        <span th:text="${password}"></span>
+    </p>
+    <p>Cảm ơn bạn đã đăng ký!</p>
+    <a href="/list">Xem danh sách thành viên</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách thành viên</title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 700px;
+            margin-top: 30px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .controls {
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 6px 8px;
+        }
+
+        th {
+            background-color: #66e0c2;
+            text-align: center;
+        }
+
+        td:nth-child(2),
+        td:nth-child(3) {
+            text-align: center;
+        }
+
+        a {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>DANH SÁCH THÀNH VIÊN</h1>
+
+    <div class="top-bar">
+        <div>Tổng số thành viên: <span id="total">0</span></div>
+        <button th:onclick="|window.location.href='@{/register}'|">Thêm nhân viên...</button>
+    </div>
+
+    <div class="controls">
+        Chọn giới tính:
+        <select id="genderFilter">
+            <option value="">Chọn ...</option>
+            <option value="male">Nam</option>
+            <option value="female">Nữ</option>
+        </select>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Họ tên</th>
+            <th>Ngày sinh</th>
+            <th>Giới tính</th>
+            <th>Email</th>
+        </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+    </table>
+</div>
+
+<script>
+    function render(data) {
+        const tbody = document.getElementById("table-body");
+        tbody.innerHTML = "";
+
+        data.forEach(m => {
+            const row = `
+                <tr>
+                    <td>${m.fullName}</td>
+                    <td>${m.birthday}</td>
+                    <td>${m.gender}</td>
+                    <td>
+                        <a href="/detail/${m.id}">
+                            ${m.email}
+                        </a>
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+
+        document.getElementById("total").innerText = data.length;
+    }
+
+    // Load API
+    fetch("/api/members")
+        .then(res => res.json())
+        .then(data => {
+            render(data);
+        })
+        .catch(() => {
+            alert("Lỗi khi load dữ liệu");
+        });
+
+    // Filter
+    document.getElementById("genderFilter").addEventListener("change", function () {
+        const val = this.value;
+
+        if (!val) {
+            fetch("/api/members")
+                .then(res => res.json())
+                .then(data => {
+                    render(data);
+                })
+                .catch(() => {
+                    alert("Lỗi khi load dữ liệu");
+                });
+        } else {
+            fetch(`/api/members?gender=${val}`)
+                .then(res => res.json())
+                .then(data => {
+                    render(data);
+                })
+                .catch(() => {
+                    alert("Lỗi khi load dữ liệu");
+                });
+        }
+    });
+</script>
+
+</body>
+</html>
